@@ -1,0 +1,49 @@
+import java.io.*;
+import java.util.*;
+
+public class Work {
+	Scanner sc = new Scanner(System.in);
+	int input = sc.nextInt();
+
+    int hh = input / 100;
+    int mm = input % 100;
+
+
+    int ottawaMinutes = hh * 60 + mm;
+
+
+    int[] offsets = {
+        0,       
+        -180,     
+        -120,    
+        -60,    
+        0,      
+        +60,      
+        +90       
+    };
+
+    String[] cities = {
+        "Ottawa",
+        "Victoria",
+        "Edmonton",
+        "Winnipeg",
+        "Toronto",
+        "Halifax", 
+        "St. John's"
+    };{
+
+    for (int i = 0; i < offsets.length; i++) {
+        int mins = ottawaMinutes + offsets[i];
+
+        mins = ((mins % 1440) + 1440) % 1440;
+
+        int outH = mins / 60;
+        int outM = mins % 60;
+
+        int outTime = outH * 100 + outM;
+
+        System.out.println(outTime + " in " + cities[i]);
+
+}
+}
+}
