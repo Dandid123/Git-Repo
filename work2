@@ -1,0 +1,28 @@
+import java.io.*;
+import java.util.*;
+
+public class work2 {
+  public static void main (String[] args) {
+      Scanner sc = new Scanner(System.in);
+	        int k = sc.nextInt();
+	        sc.close();
+
+	        String[] icon = {
+	            "*x*",
+	            " xx",
+	            "* *"
+	        };
+	        
+	        for (String row : icon) {
+	            for (int rep = 0; rep < k; rep++) {
+	                StringBuilder sb = new StringBuilder();
+	                for (char c : row.toCharArray()) {
+	                    for (int h = 0; h < k; h++) {
+	                        sb.append(c);
+	                    }
+	                }
+	                System.out.println(sb.toString());
+	            }
+	        }
+    }
+}
