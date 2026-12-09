@@ -1,0 +1,19 @@
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt(), b = sc.nextInt();
+        int c = sc.nextInt(), d = sc.nextInt();
+        int t = sc.nextInt();
+        sc.close();
+
+        int dist = Math.abs(a - c) + Math.abs(b - d);
+        if (dist <= t && (t - dist) % 2 == 0) {
+            System.out.println("Y");
+        } else {
+            System.out.println("N");
+        }
+    }
+}
