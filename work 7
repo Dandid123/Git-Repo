@@ -1,0 +1,30 @@
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+		  Scanner sc = new Scanner(System.in);
+	        
+	        int rounds = sc.nextInt();
+	        int A = 100;
+	        int D = 100;
+	        
+	        for (int i = 0; i < rounds; i++) {
+	            int rollA = sc.nextInt();
+	            int rollD = sc.nextInt();
+	            
+	            if (rollA < rollD) {
+	         
+	                A -= rollD;
+	            } else if (rollD < rollA) {
+	           
+	                D -= rollA;
+	            }
+	     
+	        }
+	        
+	        System.out.println(A);
+	        System.out.println(D);
+	         
+    }
+}
