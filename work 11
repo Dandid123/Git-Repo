@@ -1,0 +1,79 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int A = 0;
+        int B = 0;
+
+        while (true) {
+            int instruction = sc.nextInt();
+
+            if (instruction == 7) {
+                break;
+            }
+
+            if (instruction == 1) {
+                String x = sc.next();
+                int n = sc.nextInt();
+
+                if (x.equals("A")) {
+                    A = n;
+                } else {
+                    B = n;
+                }
+            }
+
+            else if (instruction == 2) {
+                String x = sc.next();
+
+                if (x.equals("A")) {
+                    System.out.println(A);
+                } else {
+                    System.out.println(B);
+                }
+            }
+
+            else if (instruction >= 3 && instruction <= 6) {
+                String x = sc.next();
+                String y = sc.next();
+
+                int valueY;
+
+                if (y.equals("A")) {
+                    valueY = A;
+                } else if (y.equals("B")) {
+                    valueY = B;
+                } else {
+                    valueY = Integer.parseInt(y);
+                }
+
+                if (x.equals("A")) {
+                    if (instruction == 3) {
+                        A = A + valueY;
+                    } else if (instruction == 4) {
+                        A = A * valueY;
+                    } else if (instruction == 5) {
+                        A = A - valueY;
+                    } else if (instruction == 6) {
+                        A = A / valueY;
+                    }
+                } else {
+                    if (instruction == 3) {
+                        B = B + valueY;
+                    } else if (instruction == 4) {
+                        B = B * valueY;
+                    } else if (instruction == 5) {
+                        B = B - valueY;
+                    } else if (instruction == 6) {
+                        B = B / valueY;
+                    }
+                }
+            }
+        }
+
+        sc.close();
+    }
+}
