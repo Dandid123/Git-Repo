@@ -1,0 +1,52 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String word = sc.nextLine();
+        String result = "";
+
+        String vowels = "aeiou";
+        String consonants = "bcdfghjklmnpqrstvwxyz";
+
+        for (int i = 0; i < word.length(); i++) {
+            char c = word.charAt(i);
+
+            if (vowels.indexOf(c) != -1) {
+                result += c;
+            } else {
+                result += c;
+
+                char closest = 'a';
+                int minDistance = 100;
+
+                for (int j = 0; j < vowels.length(); j++) {
+                    char v = vowels.charAt(j);
+                    int distance = Math.abs(c - v);
+
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closest = v;
+                    }
+                }
+
+                result += closest;
+
+                char next = 'z';
+
+                for (int j = 0; j < consonants.length(); j++) {
+                    if (consonants.charAt(j) > c) {
+                        next = consonants.charAt(j);
+                        break;
+                    }
+                }
+
+                result += next;
+            }
+        }
+
+        System.out.println(result);
+    }
+}
